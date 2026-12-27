@@ -200,8 +200,24 @@ class SherpaTts(private val context: Context, private val voice: SherpaVoice = S
      *  Default OFF — field A/B 2026-09-06: OFF = loud volume AND working barge (single
      *  capture + double gate); ON = incall-quiet on Pixel. The toggle stays for leaky
      *  devices. */
-    private fun voiceUsage(): Boolean =
-        context.getSharedPreferences("hv", android.content.Context.MODE_PRIVATE).getBoolean("tts_voice_usage", false)
+    /**
+     * Whether the TTS playback track should ride USAGE_VOICE_COMMUNICATION. The pref is
+     * the manual override; on top of it, a Bluetooth headset the app put on the
+     * communication route (BT_SCO) suspends A2DP, so a plain USAGE_MEDIA track never
+     * reaches it (field log 2026-12-26: 11 s "played" into silence with a WH-1000XM4).
+     * While BT_SCO is the platform communication route, the headset IS how the owner
+     * hears the reply, so the track rides that same call route automatically.
+     */
+    private fun voiceUsage(): Boolean {
+        val pref = context.getSharedPreferences("hv", android.content.Context.MODE_PRIVATE)
+            .getBoolean("tts_voice_usage", false)
+        val am = context.getSystemService(android.content.Context.AUDIO_SERVICE) as? android.media.AudioManager
+        val isBtSco = if (am == null) false
+            else if (android.os.Build.VERSION.SDK_INT >= 31)
+                am.communicationDevice?.type == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+            else am.isBluetoothScoOn
+        return TtsPolicy.voiceUsage(pref, isBtSco)
+    }
 
     private fun speechAttributes(): AudioAttributes = AudioAttributes.Builder()
         .setUsage(if (voiceUsage()) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_MEDIA)

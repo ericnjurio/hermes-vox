@@ -142,4 +142,12 @@ internal object TtsPolicy {
 
     /** The one-line status the call screen shows for a plan ("" = nothing to say). */
     fun statusLine(plan: TtsPlan): String = if (plan.action == TtsPlan.Action.SPEAK) "" else plan.reason
+
+    /**
+     * Whether the TTS playback track should ride USAGE_VOICE_COMMUNICATION.
+     * [pref] is the `tts_voice_usage` override; [bluetoothScoRoute] means a Bluetooth
+     * headset is on the BT_SCO communication route (A2DP suspended, so USAGE_MEDIA never
+     * reaches it). True = TTS playback uses USAGE_VOICE_COMMUNICATION.
+     */
+    fun voiceUsage(pref: Boolean, bluetoothScoRoute: Boolean): Boolean = pref || bluetoothScoRoute
 }
