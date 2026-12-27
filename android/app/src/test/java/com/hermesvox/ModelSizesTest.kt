@@ -35,6 +35,7 @@ class ModelSizesTest {
         "piper-siwis" to 67_207_459L,
         "piper-tom" to 67_202_955L,
         "piper-upmc" to 80_422_639L,
+        "piper-daniela" to 115_562_134L,
         "gemma-e2b" to 2_481_831_936L,
     )
 
@@ -58,7 +59,7 @@ class ModelSizesTest {
         // Guards against a size edit accidentally changing what "required" means.
         assertTrue(ModelCatalog.required.isNotEmpty())
         assertTrue(ModelCatalog.required.all { it.recommended })
-        for (id in listOf("piper-siwis", "piper-tom", "piper-upmc",
+        for (id in listOf("piper-siwis", "piper-tom", "piper-upmc", "piper-daniela",
             "whisper-tiny-multi", "whisper-base-multi", "whisper-small-multi")) {
             val spec = ModelCatalog.blessed.first { it.id == id }
             assertEquals("$id stays an opt-in download", false, spec in ModelCatalog.required)

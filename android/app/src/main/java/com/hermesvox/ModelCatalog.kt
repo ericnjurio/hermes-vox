@@ -87,6 +87,15 @@ object ModelCatalog {
             "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-upmc-medium.tar.bz2",
             "Speaks French in two voices (Jessica and Pierre) — fully offline",
             cardUrl = "https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/upmc/medium/MODEL_CARD"),
+        // Spanish (Argentina) Piper voice: es_AR-daniela-high, trained by larcanio/piper-voices
+        // (finetuned from lessac high). Its MODEL_CARD (inside the tarball): language es_ES
+        // (Spanish, Argentina), 1 speaker, 22.05 kHz; dataset OpenSLR 61, model licence
+        // CC BY-SA 4.0. Opt-in: piper-lessac stays the fresh-install default.
+        ModelSpec("piper-daniela", "Piper · es-AR (Daniela, high)", "tts", "vits-piper-es_AR-daniela-high.tar.bz2", 115.6,
+            "Piper es-AR Daniela high · Spanish (Argentina) voice; model licence CC BY-SA 4.0 (MODEL_CARD in the tarball)", true, 16,
+            "71cbf6b7f646ab74f3c51336151abef41e6c54467ac929ffdb19ed706a07dd7b", false,
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_AR-daniela-high.tar.bz2",
+            "Speaks Spanish (Argentina) in the Daniela voice — natural, fully offline"),
         ModelSpec("supertonic", "Supertonic · 10 voices (44.1 kHz)", "tts", "sherpa-onnx-supertonic-tts-int8-2026-03-06.tar.bz2", 84.7,
             "On-device neural voice · experimental: may drop words; under investigation (model: OpenRAIL-M)", true, 2,
             "8c74359f63edd5045d47747f65331f0f6dbcbc91d7e898dd756d631295fe3259", false,
@@ -173,6 +182,7 @@ object ModelCatalog {
         "piper-siwis" to "piper-siwis",
         "piper-tom" to "piper-tom",
         "piper-upmc" to "piper-upmc",
+        "piper-daniela" to "piper-daniela",
     )
 
     /** The TTS engine token used when the user has not chosen one: the best installed

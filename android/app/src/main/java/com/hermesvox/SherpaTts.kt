@@ -37,6 +37,8 @@ enum class SherpaVoice(val modelId: String, val displayName: String) {
     PIPER_SIWIS("piper-siwis", "Piper · fr-FR (Siwis)"),
     PIPER_TOM("piper-tom", "Piper · fr-FR (Tom)"),
     PIPER_UPMC("piper-upmc", "Piper · fr-FR (UPMC)"),
+    // The es-AR voice (Spanish, Argentina): same VITS path; one built-in speaker.
+    PIPER_DANIELA("piper-daniela", "Piper · es-AR (Daniela)"),
     SUPERTONIC("supertonic", "Supertonic"),
     ;
 

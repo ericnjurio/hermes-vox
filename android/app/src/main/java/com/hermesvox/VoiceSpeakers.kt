@@ -42,6 +42,7 @@ object VoiceSpeakers {
         SherpaVoice.PIPER_SIWIS -> 1    // num_speakers: 1 (fr_FR-siwis-medium)
         SherpaVoice.PIPER_TOM -> 1      // num_speakers: 1 (fr_FR-tom-medium)
         SherpaVoice.PIPER_UPMC -> 2     // num_speakers: 2 (fr_FR-upmc-medium)
+        SherpaVoice.PIPER_DANIELA -> 1  // num_speakers: 1 (es_AR-daniela-high)
     }
 
     /** UPMC's two speakers, in the order `speaker_id_map` declares them in

@@ -76,6 +76,7 @@ object ProfileScope {
         Scoped(VoiceSpeakers.key(SherpaVoice.PIPER_SIWIS), Kind.WHOLE, Group.VOICE),
         Scoped(VoiceSpeakers.key(SherpaVoice.PIPER_TOM), Kind.WHOLE, Group.VOICE),
         Scoped(VoiceSpeakers.key(SherpaVoice.PIPER_UPMC), Kind.WHOLE, Group.VOICE),
+        Scoped(VoiceSpeakers.key(SherpaVoice.PIPER_DANIELA), Kind.WHOLE, Group.VOICE),
         // ---- look --------------------------------------------------------------------
         Scoped(VisualStyle.KEY_CATEGORY, Kind.TEXT, Group.LOOK),
         Scoped(VisualStyle.KEY_ENERGY, Kind.NUMBER, Group.LOOK),

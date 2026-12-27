@@ -1249,9 +1249,10 @@ class SettingsActivity : AppCompatActivity() {
                     "Piper · fr-FR Siwis (on-device, French)",
                     "Piper · fr-FR Tom (on-device, French)",
                     "Piper · fr-FR UPMC (on-device, French, two voices)",
+                    "Piper · es-AR Daniela (on-device, Spanish)",
                     "System (fallback)"
                 ),
-                arrayOf("piper", "supertonic", "piper-siwis", "piper-tom", "piper-upmc", "system"),
+                arrayOf("piper", "supertonic", "piper-siwis", "piper-tom", "piper-upmc", "piper-daniela", "system"),
                 "tts", R.id.set_tts_val) { syncSpeakerRow(); previewVoice() }
         }
         // Voice = the SYNTHESIS REGISTER (system/bright/deep). The old "warm"
@@ -2585,10 +2586,12 @@ class SettingsActivity : AppCompatActivity() {
             val t0 = android.os.SystemClock.uptimeMillis()
             // A French voice previews a French sentence: an English line through a
             // fr-FR model is the one preview that cannot tell the owner what it is.
-            val phrase = if (SherpaVoice.fromEngineToken(ttsEngine())?.let { it in FRENCH_VOICES } == true)
-                "Bonjour — voici ma voix lorsque nous parlerons."
-            else
-                "Hi — this is how I'll sound when we talk."
+            val engineVoice = SherpaVoice.fromEngineToken(ttsEngine())
+            val phrase = when {
+                engineVoice in FRENCH_VOICES -> "Bonjour — voici ma voix lorsque nous parlerons."
+                engineVoice in SPANISH_VOICES -> "Hola — así suena mi voz cuando hablemos."
+                else -> "Hi — this is how I'll sound when we talk."
+            }
             t.speak(phrase) {
                 VoxLog.d("event=voice-preview engine=${t.name} ms=${android.os.SystemClock.uptimeMillis() - t0}")
                 if (preview === t) { try { t.shutdown() } catch (_: Throwable) {}; preview = null }
@@ -2781,6 +2784,7 @@ class SettingsActivity : AppCompatActivity() {
             "piper-siwis" -> "Piper · fr-FR (Siwis)"
             "piper-tom" -> "Piper · fr-FR (Tom)"
             "piper-upmc" -> "Piper · fr-FR (UPMC)"
+            "piper-daniela" -> "Piper · es-AR (Daniela)"
             "warm" -> "Warm"; "bright" -> "Bright"; "deep" -> "Deep"
             "dark" -> "Dark"; "light" -> "Light"
             else -> tok
@@ -2921,6 +2925,9 @@ class SettingsActivity : AppCompatActivity() {
         /** The fr-FR voices (#477): previewed with a French sentence, since an English
          *  line through a French model says nothing about the voice. */
         val FRENCH_VOICES = setOf(SherpaVoice.PIPER_SIWIS, SherpaVoice.PIPER_TOM, SherpaVoice.PIPER_UPMC)
+
+        /** The es-AR voice: previewed with a Spanish sentence, same reason as French. */
+        val SPANISH_VOICES = setOf(SherpaVoice.PIPER_DANIELA)
 
         const val SECTION_ENTITY = "entity"
         const val SECTION_SPEECH = "speech"

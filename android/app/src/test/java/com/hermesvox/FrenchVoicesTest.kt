@@ -172,6 +172,7 @@ class FrenchVoicesTest {
             "piper-siwis" to cards.getValue("piper-siwis").cardUrl,
             "piper-tom" to cards.getValue("piper-tom").cardUrl,
             "piper-upmc" to cards.getValue("piper-upmc").cardUrl,
+            "piper-daniela" to "es_AR-daniela-high",
         )
         val voices = ModelCatalog.blessed.filter { it.kind == "tts" }
         assertEquals("a new TTS voice must be added to this table", voices.map { it.id }.toSet(),

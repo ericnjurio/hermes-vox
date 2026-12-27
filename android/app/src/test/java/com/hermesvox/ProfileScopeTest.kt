@@ -230,7 +230,8 @@ class ProfileScopeTest {
         assertTrue(Profiles.toPrefs(legacy("home")).containsKey(Profiles.K_PROVIDER))
         assertEquals(listOf("tts", "voice",
             "tts_speaker_piper-lessac", "tts_speaker_supertonic",
-            "tts_speaker_piper-siwis", "tts_speaker_piper-tom", "tts_speaker_piper-upmc"),
+            "tts_speaker_piper-siwis", "tts_speaker_piper-tom", "tts_speaker_piper-upmc",
+            "tts_speaker_piper-daniela"),
             ProfileScope.keys(ProfileScope.Group.VOICE))
         assertTrue(ProfileScope.keys(ProfileScope.Group.LOOK).contains(VisualStyle.KEY_CATEGORY))
 

@@ -65,6 +65,19 @@ them — the app only downloads the unmodified artifact onto the user's phone.
     https://github.com/marytts/upmc-pierre-data
     Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/upmc/medium/MODEL_CARD
     Two speakers (jessica, pierre).
+
+### Spanish Piper voice (es-AR)
+
+This voice is downloaded from the upstream sherpa-onnx release at runtime. This
+repository contains no voice weights, and Hermes Vox does not modify them or
+redistribute them — the app only downloads the unmodified artifact onto the
+user's phone.
+
+  - **Daniela** (`vits-piper-es_AR-daniela-high`) — CC BY-SA 4.0
+    (https://creativecommons.org/licenses/by-sa/4.0/).
+    Dataset named by the card: OpenSLR 61 — https://www.openslr.org/61/
+    Trained by larcanio/piper-voices; its MODEL_CARD ships inside the tarball.
+    One speaker, 22.05 kHz.
   - Gemma 4 E2B (Google) — Gemma Terms of Use
 
 LiteRT-LM, the on-device runtime that loads Gemma, is distributed through Google Maven and
