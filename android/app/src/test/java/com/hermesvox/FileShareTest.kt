@@ -65,6 +65,28 @@ class FileShareTest {
             val input = BufferedInputStream(s.getInputStream())
             val line = generateSequence { input.read() }.takeWhile { it >= 0 && it != '\n'.code }
                 .map { it.toChar() }.joinToString("")
+            // Drain headers + body before closing. FileServer latches `served` before the first
+            // byte but CLEARS it on an aborted write; closing after only the status line races
+            // with the server's body write under load (seen in the full 2311-test suite: the
+            // expiry test then sees Expired instead of Collected). A real agent reads the file.
+            var contentLength = -1
+            while (true) {
+                val h = generateSequence { input.read() }.takeWhile { it >= 0 && it != '\n'.code }
+                    .map { it.toChar() }.joinToString("").trimEnd('\r')
+                if (h.isEmpty()) break
+                if (h.lowercase().startsWith("content-length:")) {
+                    contentLength = h.substringAfter(':').trim().toIntOrNull() ?: -1
+                }
+            }
+            if (contentLength > 0) {
+                var left = contentLength
+                val buf = ByteArray(8192)
+                while (left > 0) {
+                    val n = input.read(buf, 0, minOf(buf.size, left))
+                    if (n < 0) break
+                    left -= n
+                }
+            }
             line.split(' ').getOrNull(1)?.toIntOrNull() ?: -1
         }
 
