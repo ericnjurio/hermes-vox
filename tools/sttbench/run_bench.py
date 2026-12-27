@@ -50,7 +50,7 @@ MODELS = {
     "whisper-small": ("sherpa-onnx-whisper-small.en.tar.bz2",
                       "0cdba2b8aaab69e04847f3427cc9709574112e67913a1a84b7fec3a8729faa9a", "whisper"),
     "parakeet-v2": ("sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2",
-                    "157c157bc51155e03e37d2466522a3a737dd9c72bb25f36eb18912964161e1ad", "nemo"),
+                    "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775", "nemo"),
     "parakeet-v3": ("sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
                     "5793d0fd397c5778d2cf2126994d58e9d56b1be7c04d13c7a15bb1b4eafb16bf", "nemo"),
     # Verified 2026-10-19: this is the artifact the streaming A/B measured

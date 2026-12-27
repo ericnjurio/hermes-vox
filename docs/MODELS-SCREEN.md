@@ -34,7 +34,7 @@ the "install the missing required models" button count.
    the catalogue's internal `desc`. Falls back to `desc` only if a future entry has
    no purpose.
 4. **Size** — `ModelRowState.sizeLabel(spec.sizeMB)`: the catalogue's decimal MB,
-   one decimal, no re-rounding (`82.0 MB`, `2588.1 MB`).
+   one decimal, no re-rounding (`82.0 MB`, `2481.8 MB`).
 5. **State** — see the table below. Always text; the colour is only a hint.
 6. **Licence badge** — only when `ModelSpec.licence != null` (a non-permissive
    licence). Its text says what tapping does, and tapping opens the same

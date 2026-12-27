@@ -35,7 +35,7 @@ class ModelSizesTest {
         "piper-siwis" to 67_207_459L,
         "piper-tom" to 67_202_955L,
         "piper-upmc" to 80_422_639L,
-        "gemma-e2b" to 2_588_147_712L,
+        "gemma-e2b" to 2_481_831_936L,
     )
 
     @Test fun every_catalogued_size_is_the_measured_decimal_megabytes_of_its_artifact() {

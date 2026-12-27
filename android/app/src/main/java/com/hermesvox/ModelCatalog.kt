@@ -127,7 +127,7 @@ object ModelCatalog {
         // default stays whisper-base until it is measured on a phone.
         ModelSpec("parakeet-v2", "Parakeet TDT 0.6B v2 (int8)", "stt", "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2", 482.5,
             "Offline STT · most accurate + fastest, largest download (English)", true, 9,
-            "157c157bc51155e03e37d2466522a3a737dd9c72bb25f36eb18912964161e1ad", false, "",
+            "32138e576b4f074155bb3c51f3a7c242c741948b5fce2c6e670cfbf43ccd4775", false, "",
             "Turns your speech into text on-device — most accurate, larger download"),
         // Nemotron Speech Streaming 0.6B (NVIDIA), the k2-fsa int8 ONNX export with a 160 ms
         // chunk baked into the encoder. The streaming A/B (docs/STT-AB.md) measured it at
@@ -144,9 +144,9 @@ object ModelCatalog {
             ModelLicence("NVIDIA Open Model License Agreement",
                 "Licensed by NVIDIA Corporation under the NVIDIA Open Model License",
                 "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b")),
-        ModelSpec("gemma-e2b", "Gemma 4 E2B (presence)", "express", "gemma-4-E2B-it.litertlm", 2588.1,
+        ModelSpec("gemma-e2b", "Gemma 4 E2B (presence)", "express", "gemma-4-E2B-it.litertlm", 2481.8,
             "On-device expression layer for Presence", true, 15,
-            "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c", false,
+            "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415", false,
             "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
             "Optional on-device presence layer — the being, its asides and its voice; runs on the GPU")
     )
